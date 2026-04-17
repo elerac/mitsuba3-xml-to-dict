@@ -12,15 +12,15 @@ from mitsuba3_xml_to_dict import mitsuba3_xml_to_dict
 
 mi.set_variant("scalar_rgb")
 
-scene_path = "scene.xml"
+scene_xml_path = "scene.xml"
 
-scene_dict = mitsuba3_xml_to_dict(scene_path)
+scene_dict = mitsuba3_xml_to_dict(scene_xml_path)
 scene = mi.load_dict(scene_dict)
-image = mi.render(xml_scene, spp=16)
+image = mi.render(scene, spp=16)
 
 # For comparison, loading the original XML directly would be:
-# xml_scene = mi.load_file(scene_path)
-# xml_image = mi.render(xml_scene, spp=16)
+# scene = mi.load_file(scene_xml_path)
+# image = mi.render(scene, spp=16)
 ```
 
 ## Evaluation
