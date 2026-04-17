@@ -1,4 +1,5 @@
 from pathlib import Path
+import mitsuba as mi
 
 
 def _property_type_name(prop_type) -> str:
@@ -66,8 +67,6 @@ def _node_to_dict(mi, state, scene_dir: Path, node_index: int, stack: set[int]) 
 
 
 def mitsuba3_xml_to_dict(scene_path: str | Path) -> dict:
-    import mitsuba as mi
-
     scene_path = Path(scene_path).resolve()
     variant = mi.variant()
     if variant is None:
