@@ -17,12 +17,12 @@ def compare_scene(
 ) -> dict[str, float | bool]:
     scene_path = Path(scene_path).resolve()
 
-    xml_scene = mi.load_file(str(scene_path))  # type: ignore
+    xml_scene = mi.load_file(str(scene_path), optimize=False)  # type: ignore
     xml_image = mi.render(xml_scene, seed=1234, spp=spp)
     xml_np = np.array(xml_image, dtype=np.float32)
 
     scene_dict = mitsuba3_xml_to_dict(scene_path)
-    dict_scene = mi.load_dict(scene_dict)  # type: ignore
+    dict_scene = mi.load_dict(scene_dict, optimize=False)  # type: ignore
     dict_image = mi.render(dict_scene, seed=1234, spp=spp)
     dict_np = np.array(dict_image, dtype=np.float32)
 
